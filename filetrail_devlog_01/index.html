@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><!-- Fonts — Inter (body) + Playfair Display (headings) --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><!-- Dark mode: apply .dark before first paint to prevent flash --><script>
+      const theme = localStorage.getItem('theme');
+      if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    </script><title>Filetrail Devlog 01 — Avinash Aldhapati</title><meta name="description" content="A small tool for exploring the history of one GitHub file, from its commits down to the people behind individual lines."><meta name="author" content="Avinash Aldhapati"><!-- Open Graph --><meta property="og:title" content="Filetrail Devlog 01 — Avinash Aldhapati"><meta property="og:description" content="A small tool for exploring the history of one GitHub file, from its commits down to the people behind individual lines."><meta property="og:type" content="website"><meta property="og:url" content="https://blog.avinashaldhapati.com/filetrail_devlog_01"><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-MCC0FWPRBG"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-MCC0FWPRBG');
+    </script><link rel="stylesheet" href="/_astro/birding_and_pokemon.DxMHhzR1.css"></head> <body class="min-h-screen flex flex-col"> <!--
+      Centered column keeps line lengths readable (max ~768px).
+      Perfect for long-form blog content.
+    --> <div class="mx-auto w-full max-w-3xl px-6 md:px-8 flex flex-col min-h-screen"> <header class="pt-10 pb-8 md:pt-14 md:pb-10"> <nav class="flex flex-col sm:flex-row justify-between items-start sm:items-baseline gap-4"> <!-- Blog name — links to blog home --> <a href="/" class="font-serif text-2xl md:text-3xl tracking-tight text-text hover:opacity-70 transition-opacity">
+Avinash's Blog
+</a> <!-- Right side: nav links + separated toggle --> <div class="flex items-baseline gap-5"> <ul class="flex items-baseline gap-6 text-sm text-text-secondary"> <li> <a href="/" class="link-underline transition-colors hover:text-text">
+all posts
+</a> </li> <li> <a href="https://avinashaldhapati.com" class="link-underline transition-colors hover:text-text">
+portfolio &nearr;
+</a> </li> </ul> <!-- Vertical separator + dark mode toggle --> <span class="hidden sm:block w-px h-4 bg-border"></span> <button id="theme-toggle" class="text-text-tertiary hover:text-text transition-colors cursor-pointer leading-none" aria-label="Toggle dark mode"> <!-- Sun icon (visible in dark mode — click to switch to light) --> <svg id="theme-icon-sun" class="hidden w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <circle cx="12" cy="12" r="5"></circle> <line x1="12" y1="1" x2="12" y2="3"></line> <line x1="12" y1="21" x2="12" y2="23"></line> <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line> <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line> <line x1="1" y1="12" x2="3" y2="12"></line> <line x1="21" y1="12" x2="23" y2="12"></line> <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line> <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line> </svg> <!-- Moon icon (visible in light mode — click to switch to dark) --> <svg id="theme-icon-moon" class="hidden w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path> </svg> </button> </div> </nav> </header> <!-- Dark mode toggle script --> <script type="module">function o(){const e=document.documentElement.classList.contains("dark"),t=document.getElementById("theme-icon-sun"),n=document.getElementById("theme-icon-moon");t&&n&&(t.classList.toggle("hidden",!e),n.classList.toggle("hidden",e))}o();document.getElementById("theme-toggle")?.addEventListener("click",()=>{const e=document.documentElement.classList.toggle("dark");localStorage.setItem("theme",e?"dark":"light"),o()});</script> <main class="flex-grow py-16 md:py-24">  <article> <!-- Breadcrumb --> <nav class="text-sm text-text-tertiary mb-12" aria-label="Breadcrumb"> <a href="/" class="hover:text-text transition-colors">Home</a> <span class="mx-2">/</span> <span class="text-text-secondary">Filetrail Devlog 01</span> </nav> <!-- Title --> <header class="mb-12"> <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl leading-tight tracking-tight mb-4"> Filetrail Devlog 01<span class="text-text-tertiary"> — Following One File</span> </h1> <!-- Meta row --> <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-text-tertiary"> <span>December 16, 2026</span> <span>Avinash Aldhapati</span> <div class="flex gap-2"> <span class="text-xs border border-border px-2 py-0.5 rounded-full">Technical</span><span class="text-xs border border-border px-2 py-0.5 rounded-full">Git</span><span class="text-xs border border-border px-2 py-0.5 rounded-full">Web</span> </div> </div> </header> <!-- Abstract --> <div class="border-l-2 border-text pl-6 mb-16 text-text-secondary leading-relaxed max-w-2xl"> I wanted a simpler way to follow one file through a GitHub repository: its versions, its renames, and the people behind its lines. Filetrail is my attempt at making that history easier to explore. </div> <!-- Content — the <slot /> receives the page-specific markup --> <div class="prose max-w-none mb-20 text-text-secondary leading-relaxed space-y-6">  <section class="mb-12"> <h2 class="font-serif text-2xl mb-4">The Problem</h2> <p class="mb-4">
+Sometimes I don't want to understand an entire repository. I just want to understand one
+        file: when a function appeared, how it changed, or who added the line I'm looking at.
+</p> <p class="mb-4">
+Git already has the information. GitHub has file history and blame views, and commands like  <code class="text-text font-mono text-sm">git log --follow</code> can trace a file through
+        renames. But moving between the history, the changes, and the file as it looked at a
+        particular point still takes a few steps.
+</p> <p>
+I wanted one view centered on the file itself. That's why I built Filetrail.
+</p> </section> <section class="mb-12"> <h2 class="font-serif text-2xl mb-4">What It Does</h2> <p class="mb-4">
+Paste a GitHub file URL, or enter a repository and path, and Filetrail builds a timeline
+        of commits that touched that file. Move along the timeline and the file changes with it.
+        For each version, the blame view shows the commit, author, and date associated with its
+        lines. Clicking a commit in the gutter takes you to that version.
+</p> <p class="mb-4">
+There are views for a commit's diff, the file at that version, and a comparison between
+        two versions. A searchable log helps when the timeline gets crowded, and the URL updates
+        as you move through it, so you can share a particular version.
+</p> <p>
+The interface is deliberately small: a timeline, a few tabs, and the file. The point
+        isn't to replace GitHub or Git; it's to make a question about one file easier to follow.
+</p> </section> <section class="mb-12"> <h2 class="font-serif text-2xl mb-4">Following a Rename</h2> <p class="mb-4">
+A path isn't necessarily a file's whole story. If  <code class="text-text font-mono text-sm">app.txt</code> becomes  <code class="text-text font-mono text-sm">src/main.txt</code>, a history search for the new
+        name alone can stop at the move.
+</p> <p>
+Filetrail queries GitHub's commits API for the current path, then inspects the oldest
+        commit in that segment. If GitHub reports a rename there, it continues with the previous
+        path from the rename commit's parent. That can recover earlier history, although it
+        depends on GitHub detecting and reporting the rename.
+</p> </section> <section class="mb-12"> <h2 class="font-serif text-2xl mb-4">The Interesting Part: Blame in the Browser</h2> <p class="mb-4">
+To show attribution at an older version, Filetrail works forward from the oldest available
+        version to the one selected. It compares each pair of consecutive files: unchanged lines
+        keep their previous attribution, while new lines are attributed to the newer version.
+</p> <p class="mb-4">
+That makes the result useful for exploring, but it isn't the same algorithm as  <code class="text-text font-mono text-sm">git blame</code>. Matching repeated lines can be
+        ambiguous, and walking a sequence of file versions doesn't fully reproduce Git's
+        treatment of merges. The timeline is a way to investigate history, not a definitive
+        record of intent.
+</p> <p>
+The app runs in the browser and uses GitHub's API. Anonymous API requests have a rate
+        limit; an optional token can raise it and allow access to private repositories. If you
+        provide one, the app stores it in the browser's local storage. Long histories are also
+        limited to 1,000 commits per path segment, so the oldest history may not always be shown.
+</p> </section> <section> <h2 class="font-serif text-2xl mb-4">Try It</h2> <p class="mb-4">
+Filetrail is available as a  <a class="link-underline text-text" href="https://deep0ctave.github.io/filetrail/">web app</a>.
+        The  <a class="link-underline text-text" href="https://github.com/deep0ctave/filetrail">source repository</a> 
+also includes a Python CLI for exploring file history locally or from a remote repository.
+</p> <p>
+It started with a small question: what if the file, rather than the repository, was the
+        thing you navigated around? The timeline is my first answer.
+</p> </section>  </div> <!-- Bottom navigation --> <div class="pt-8 border-t border-border flex items-center justify-between text-sm"> <a href="/" class="link-underline text-text-secondary hover:text-text transition-colors">
+&larr; All posts
+</a> </div> </article>  </main> <footer class="py-10 border-t border-border"> <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-sm text-text-tertiary"> <!-- Links --> <div class="flex gap-5"> <a href="https://github.com/deep0ctave" target="_blank" rel="noopener noreferrer" class="hover:text-text transition-colors">
+GitHub
+</a> <a href="https://www.linkedin.com/in/avinash-aldhapati/" target="_blank" rel="noopener noreferrer" class="hover:text-text transition-colors">
+LinkedIn
+</a> <a href="https://avinashaldhapati.com" class="hover:text-text transition-colors">
+Portfolio
+</a> </div> <!-- Copyright --> <p>&copy; 2026 Avinash Aldhapati</p> </div> </footer> </div> </body></html>
