@@ -8,7 +8,7 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-MCC0FWPRBG');
-    </script><link rel="stylesheet" href="/_astro/birding_and_pokemon.Bww5mVVy.css"></head> <body class="min-h-screen flex flex-col"> <!--
+    </script><link rel="stylesheet" href="/_astro/another_perspective_devlog_01.Bww5mVVy.css"></head> <body class="min-h-screen flex flex-col"> <!--
       Centered column keeps line lengths readable (max ~768px).
       Perfect for long-form blog content.
     --> <div class="mx-auto w-full max-w-3xl px-6 md:px-8 flex flex-col min-h-screen"> <header class="pt-10 pb-8 md:pt-14 md:pb-10"> <nav class="flex flex-col sm:flex-row justify-between items-start sm:items-baseline gap-4"> <!-- Blog name — links to blog home --> <a href="/" class="font-serif text-2xl md:text-3xl tracking-tight text-text hover:opacity-70 transition-opacity">
@@ -18,7 +18,7 @@ all posts
 </a> </li> <li> <a href="https://avinashaldhapati.com" class="link-underline transition-colors hover:text-text">
 portfolio &nearr;
 </a> </li> </ul> <!-- Vertical separator + dark mode toggle --> <span class="hidden sm:block w-px h-4 bg-border"></span> <button id="theme-toggle" class="text-text-tertiary hover:text-text transition-colors cursor-pointer leading-none" aria-label="Toggle dark mode"> <!-- Sun icon (visible in dark mode — click to switch to light) --> <svg id="theme-icon-sun" class="hidden w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <circle cx="12" cy="12" r="5"></circle> <line x1="12" y1="1" x2="12" y2="3"></line> <line x1="12" y1="21" x2="12" y2="23"></line> <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line> <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line> <line x1="1" y1="12" x2="3" y2="12"></line> <line x1="21" y1="12" x2="23" y2="12"></line> <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line> <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line> </svg> <!-- Moon icon (visible in light mode — click to switch to dark) --> <svg id="theme-icon-moon" class="hidden w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path> </svg> </button> </div> </nav> </header> <!-- Dark mode toggle script --> <script type="module">function o(){const e=document.documentElement.classList.contains("dark"),t=document.getElementById("theme-icon-sun"),n=document.getElementById("theme-icon-moon");t&&n&&(t.classList.toggle("hidden",!e),n.classList.toggle("hidden",e))}o();document.getElementById("theme-toggle")?.addEventListener("click",()=>{const e=document.documentElement.classList.toggle("dark");localStorage.setItem("theme",e?"dark":"light"),o()});</script> <main class="flex-grow py-16 md:py-24">  <article> <!-- Breadcrumb --> <nav class="text-sm text-text-tertiary mb-12" aria-label="Breadcrumb"> <a href="/" class="hover:text-text transition-colors">Home</a> <span class="mx-2">/</span> <span class="text-text-secondary">Hand Studio Devlog 01</span> </nav> <!-- Title --> <header class="mb-12"> <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl leading-tight tracking-tight mb-4"> Hand Studio Devlog 01<span class="text-text-tertiary"> — Playing With Hand Tracking</span> </h1> <!-- Meta row --> <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-text-tertiary"> <span>December 17, 2026</span> <span>Avinash Aldhapati</span> <div class="flex gap-2"> <span class="text-xs border border-border px-2 py-0.5 rounded-full">Technical</span><span class="text-xs border border-border px-2 py-0.5 rounded-full">Web</span><span class="text-xs border border-border px-2 py-0.5 rounded-full">Computer Vision</span> </div> </div> </header> <!-- Abstract --> <div class="border-l-2 border-text pl-6 mb-16 text-text-secondary leading-relaxed max-w-2xl"> What if a webcam could turn my hands into the controls for a little physics playground? Hand Studio is an early experiment in making that happen entirely in the browser. </div> <!-- Content — the <slot /> receives the page-specific markup --> <div class="prose max-w-none mb-20 text-text-secondary leading-relaxed space-y-6">  <section class="mb-12"> <h2 class="font-serif text-2xl mb-4">The Original Idea: WiLoR and MANO</h2> <p class="mb-4">
-I initially wanted to build a web interface around  <a class="link-underline text-text" href="https://github.com/rolpotamias/WiLoR">WiLoR</a>
+I initially wanted to build a web interface around  <a class="link-underline text-text" href="https://github.com/rolpotamias/WiLoR">WiLoR</a> 
 and <a class="link-underline text-text" href="https://mano.is.tue.mpg.de/">MANO</a>.
         They solve different parts of the problem. WiLoR estimates a hand's 3D pose and shape
         from an image; MANO is a parametric hand model that turns pose and shape parameters
@@ -29,7 +29,7 @@ One version of the project would have sent an uploaded image or webcam frames to
         viewer. A separate viewer could have let me orbit around the reconstruction and inspect
         the hand. It would have been a project about 3D reconstruction itself.
 </p> <p>
-That approach also brings setup and licensing considerations. The  <a class="link-underline text-text" href="https://github.com/rolpotamias/WiLoR">official WiLoR setup</a>
+That approach also brings setup and licensing considerations. The  <a class="link-underline text-text" href="https://github.com/rolpotamias/WiLoR">official WiLoR setup</a> 
 uses separately downloaded weights and MANO model files; the WiLoR models and MANO have
         their own licenses. Running inference through a backend would add another component to
         install or host. None of that makes WiLoR unsuitable for every real-time project, but it
@@ -40,7 +40,7 @@ What I actually wanted was less about inspecting a reconstruction and more about
         with a pinch. Responsiveness and a simple way to try the project mattered more here
         than reconstructing an anatomically detailed mesh.
 </p> <p class="mb-4">
-I chose <a class="link-underline text-text" href="https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker">MediaPipe Hand Landmarker</a>
+I chose <a class="link-underline text-text" href="https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker">MediaPipe Hand Landmarker</a> 
 for browser-based tracking. It estimates 21 landmarks per hand; Three.js uses those
         points to draw a stylized low-poly hand over the mirrored camera feed. Rapier supplies
         the rigid-body physics for the boxes.
@@ -72,7 +72,7 @@ This is an early prototype, and the interesting work is in making the interactio
         WiLoR and MANO could still be interesting for a future reconstruction-focused mode, but
         they are not used in the current playground.
 </p> <p class="mt-4">
-Try the <a class="link-underline text-text" href="https://deep0ctave.github.io/hand-studio/">live playground</a>
+Try the <a class="link-underline text-text" href="https://deep0ctave.github.io/hand-studio/">live playground</a> 
 or explore the  <a class="link-underline text-text" href="https://github.com/deep0ctave/hand-studio">source on GitHub</a>.
         Camera access requires permission; there is also a mouse demo.
 </p> </section>  </div> <!-- Bottom navigation --> <div class="pt-8 border-t border-border flex items-center justify-between text-sm"> <a href="/" class="link-underline text-text-secondary hover:text-text transition-colors">
